@@ -54,9 +54,12 @@ jobs:
       - name: Add legal pages from repository
         run: |
           set -euo pipefail
-          cp privacy-policy.html terms-of-service.html _site/
+          for f in privacy-policy.html terms-of-service.html tiktok-callback.html tiktok*.txt; do
+            [ -f "$f" ] && cp "$f" _site/
+          done
           test -s _site/privacy-policy.html
           test -s _site/terms-of-service.html
+          test -s _site/tiktok-callback.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
