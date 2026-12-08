@@ -18,6 +18,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Download site from canonical source
         run: |
           set -euo pipefail
@@ -47,6 +50,13 @@ jobs:
           test -s _site/google19384a0f987aaa8d.html
           echo "--- artefatto ---"
           find _site -type f -printf '%s\t%p\n' | sort -k2
+
+      - name: Add legal pages from repository
+        run: |
+          set -euo pipefail
+          cp privacy-policy.html terms-of-service.html _site/
+          test -s _site/privacy-policy.html
+          test -s _site/terms-of-service.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
